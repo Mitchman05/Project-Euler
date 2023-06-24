@@ -1,34 +1,24 @@
-import math
+import sympy
 
-def sieveoferatosthenes_dict(n):
-    max = n+1
-    d = dict()
-    for i in range(2, max): d[i] = True
+p = [2]
+i = 3
 
-    for i in d:
-        factors = range(i,max, i)
-        for f in factors[1:]:
-            d[f] = False
-    lst = [i for i in d if d[i]==True]
-    return lst
-
-p = sieveoferatosthenes_dict(10**7)
-'''
-for i in range(2, 10**7):
+while sum(p) < 10**3:
     for j in p:
         if i % j == 0:
             break
     else: 
         p.append(i)
-'''
+    i += 2
+p.pop(-1)
+
 numPrimes = len(p)
 
 def maximalPrime():
     for i in range(numPrimes, 1, -1):
-        for j in range(numPrimes - i):
-            primeSum = sum(p[k + j] for k in range(i))
-            if primeSum in p:
+        for j in range(numPrimes - i, 0, -1):
+            primeSum = sum(p[j:i+j])
+            if sympy.isprime(primeSum):
                 return primeSum
             
 print(maximalPrime())
-
