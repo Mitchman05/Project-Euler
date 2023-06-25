@@ -1,8 +1,8 @@
 import sympy
 
 p = [2]
-i = 3
 
+i = 3
 while sum(p) < 10**3:
     for j in p:
         if i % j == 0:
