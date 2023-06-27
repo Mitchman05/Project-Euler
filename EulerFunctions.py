@@ -23,8 +23,22 @@ def totientFunction(n):
     
 def factorsOf(n):
     factors = [1, n]
-    for i in range(2, int(math.sqrt(n))):
+    sqrt = int(math.sqrt(n))
+    for i in range(2, sqrt):
         if not n % i:
             factors.append(i)
             factors.append(n//i)
+    if sqrt ** 2 == n:
+        factors.append(sqrt)
+    return factors
+
+def divisorsOf(n):
+    factors = [1]
+    sqrt = int(math.sqrt(n))
+    for i in range(2, sqrt):
+        if not n % i:
+            factors.append(i)
+            factors.append(n//i)
+    if sqrt ** 2 == n:
+        factors.append(sqrt)
     return factors

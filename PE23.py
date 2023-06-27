@@ -1,19 +1,21 @@
-from EulerFunctions import factorsOf
+from EulerFunctions import divisorsOf
 
 abundants = []
 
 for i in range(1, 28123):
-    if i <= sum(factorsOf(i)):
+    if i < sum(divisorsOf(i)):
         abundants.append(i)
 
-notAbundantSumSum = sum(i for i in range(28123))
+sums = [0] * 28123
+for i in range(len(abundants)):
+    for j in range(i, len(abundants)):
+        sumOfAbundants = abundants[i] + abundants[j]
+        if sumOfAbundants < 28123:
+            if not sums[sumOfAbundants]:
+                sums[sumOfAbundants] = sumOfAbundants
 
-for i in range(1, 28123):
-    abundantSum = False
-    for j in abundants:
-        if i - j in abundants:
-            abundantSum = True
-    if abundantSum:
-        notAbundantSumSum -= i
-
-print(notAbundantSumSum)
+total = 0
+for i in range(len(sums)):
+    if not sums[i]:
+        total += i
+print(total)
